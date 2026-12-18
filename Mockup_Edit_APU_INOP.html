@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edit APU INOP</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--shell:#090f19;--panel:#0e151f;--field:#19232f;--border:#56616d;--text:#edf1f6;--muted:#9ba8b6;--blue:#0097b9}
+body{margin:0;min-height:100vh;background:#070c13;color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:16px;display:grid;place-items:center;padding:12px}
+.dialog{width:min(675px,100%);background:var(--shell);border:1px solid #252e3a;border-radius:10px;box-shadow:0 4px 24px #0004;overflow:visible}
+header{height:85px;display:flex;align-items:flex-start;justify-content:space-between;padding:30px 23px 0}
+h1{font-size:23px;font-weight:700;letter-spacing:-.4px;margin:1px 0}
+.close{padding:0;border:0;background:none;color:var(--text);width:30px;height:26px;font-size:23px;line-height:24px;cursor:pointer}
+form{margin:0}
+.fields{margin:0 18px;padding:14px 17px 19px;background:var(--panel);border-radius:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:18px}
+.field{min-width:0;position:relative}label{display:block;font-size:17px;font-weight:600;line-height:23px;margin:0 0 4px;color:#dce4ee}
+.req{color:#ed5b5e;margin-left:5px}
+input,textarea,button{font:inherit}
+input[type=text],textarea,.select-trigger,.datebox{height:54px;border:1px solid var(--border);background:var(--field);color:var(--text);border-radius:18px;outline:none;width:100%;padding:0 12px}
+input::placeholder,textarea::placeholder,.placeholder{color:var(--muted);opacity:1}
+input[disabled]{background:#e3e6ec;color:#a2adba;border:none;opacity:1}
+input[disabled]::placeholder{color:#a2adba}
+.select-trigger{display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer;gap:4px}
+.chevron{width:12px;height:12px;border-right:2px solid #e5edf5;border-bottom:2px solid #e5edf5;transform:rotate(45deg) translate(-2px,-2px);margin:0 4px 2px 8px;flex-shrink:0}
+.select-trigger[aria-expanded=true] .chevron{transform:rotate(225deg) translate(-2px,-2px)}
+.menu{display:none;position:absolute;top:calc(100% + 2px);left:0;right:0;border-radius:12px;border:1px solid #3c4958;background:#222e3d;padding:6px 0;box-shadow:0 8px 20px #0005;z-index:4}
+.menu.open{display:block}.option{display:block;text-align:left;background:none;border:none;color:#e5ecf3;width:100%;padding:12px 20px;cursor:pointer;font-weight:500;font-size:16px}.option:hover,.option:focus{background:#344253;outline:none}.option[aria-selected=true]{background:#344253}
+.datebox{position:relative;border-color:#283543;display:flex;align-items:center;justify-content:space-between;padding:0 12px;overflow:hidden}
+.datebox input[type=text]{padding:0;border:0;height:52px;background:none;min-width:0;flex:1;border-radius:0;font-size:16px}
+.calendar{width:34px;height:42px;position:relative;display:grid;place-items:center;cursor:pointer;flex-shrink:0;color:#dde7f1}
+.calendar svg{width:20px;height:20px;pointer-events:none}
+.calendar input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;color:transparent}
+.calendar input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.note{grid-column:1/-1}
+textarea{display:block;min-height:104px;height:104px;max-height:260px;padding:12px;line-height:22px;resize:vertical;border-radius:16px}
+.count{text-align:right;font-size:12px;color:var(--muted);line-height:18px;margin-top:4px}
+footer{padding:39px 20px 18px;display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.action{height:41px;border:0;border-radius:11px;font-size:16px;font-weight:500;padding:0 24px;cursor:pointer}
+.cancel{background:#f9fafb;color:#293241;min-width:88px}
+.save{background:#0095b7;color:white;min-width:74px}
+.save:hover{background:#00a1c5}.cancel:hover{background:#e7edf3}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.datebox:focus-within{outline:2px solid #23adcf;outline-offset:2px}
+.error{border-color:#ed5b5e!important}.status{font-size:13px;color:#f48c8e;flex:1;line-height:18px}
+.reopen{display:none;background:#0095b7;color:white;border:0;border-radius:10px;padding:12px 20px;cursor:pointer}
+@media(max-width:420px){.fields{margin:0 10px;gap:14px 10px;padding:12px 10px}.datebox input[type=text]{font-size:13px}.select-trigger{font-size:14px}header{padding-left:20px}.calendar{width:22px}.action{padding:0 16px}}
+</style>
+</head>
+<body>
+<main class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="heading">
+<header><h1 id="heading">Edit APU INOP</h1><button class="close" type="button" aria-label="Close">×</button></header>
+<form id="form" novalidate>
+<div class="fields">
+<div class="field"><label for="acReg">AC Reg</label><input type="text" id="acReg" value="VNA623" disabled></div>
+<div class="field"><label for="acType">AC Type</label><input type="text" id="acType" value="A321" disabled></div>
+<div class="field"><label for="acSubtype">AC Subtype</label><input type="text" id="acSubtype" value="32N" disabled></div>
+<div class="field"><label for="inopType">INOP Type</label><input type="text" id="inopType" value="APU SMELL" disabled></div>
+<div class="field"><label for="from">APU INOP From <span class="req">*</span></label><div class="datebox"><input id="from" type="text" value="18/12/2026 00:00" placeholder="DD/MM/YYYY HH:mm" required autocomplete="off"><label class="calendar" aria-label="Choose start date and time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h1m3 0h1m3 0h1m-9 3h1m3 0h1m3 0h1"/></svg><input type="datetime-local" aria-label="Choose start date and time" data-for="from" value="2026-12-18T00:00"></label></div></div>
+<div class="field"><label for="to">APU INOP To <span class="req">*</span></label><div class="datebox"><input id="to" type="text" value="18/12/2026 23:49" placeholder="DD/MM/YYYY HH:mm" required autocomplete="off"><label class="calendar" aria-label="Choose end date and time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h1m3 0h1m3 0h1m-9 3h1m3 0h1m3 0h1"/></svg><input type="datetime-local" aria-label="Choose end date and time" data-for="to" value="2026-12-18T23:49"></label></div></div>
+<div class="field note"><label for="note">Note</label><textarea id="note" name="note" maxlength="1000" placeholder="Enter Note" aria-describedby="counter"></textarea><div class="count" id="counter" aria-live="polite">0/1000</div></div>
+</div>
+<footer><div class="status" id="status" role="status"></div><button class="action cancel" type="button">Cancel</button><button class="action save" type="submit">Save</button></footer>
+</form>
+</main>
+<button class="reopen" id="reopen" type="button">Edit APU INOP</button>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+$('#note').addEventListener('input',e=>{$('#counter').textContent=e.target.value.length+'/1000'});
+all('input[type=datetime-local]').forEach(i=>{i.addEventListener('change',()=>{if(!i.value)return;const [date,time]=i.value.split('T');const [y,m,d]=date.split('-');document.getElementById(i.dataset.for).value=d+'/'+m+'/'+y+' '+time;document.getElementById(i.dataset.for).closest('.datebox').classList.remove('error')})});
+function resetForm(){
+ $('#form').reset();all('.error').forEach(x=>x.classList.remove('error'));$('#counter').textContent=$('#note').value.length+'/1000';$('#status').textContent='';
+}
+function closeDialog(){resetForm();$('#dialog').style.display='none';$('#reopen').style.display='block'}
+$('.close').onclick=closeDialog;$('.cancel').onclick=closeDialog;
+$('#reopen').onclick=()=>{$('#dialog').style.display='block';$('#reopen').style.display='none'};
+$('#form').addEventListener('submit',e=>{e.preventDefault();let valid=true;
+ all('.error').forEach(x=>x.classList.remove('error'));
+ ['from','to'].forEach(id=>{const i=document.getElementById(id);if(!i.value.trim()){i.closest('.datebox').classList.add('error');valid=false}});
+ const s=$('#status');s.style.color=valid?'#80d8bd':'#f48c8e';s.textContent=valid?'Saved (mockup only).':'Please complete required fields.';
+});
+</script>
+</body>
+</html>
